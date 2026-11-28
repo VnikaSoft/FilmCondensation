@@ -8,6 +8,10 @@
     REAL (KIND) A_NJm1,B_NJm1,C_NJm1,D_NJm1
     REAL (KIND) EPS,ERRO_U,ERRO_H, DT_Dksi, DT_Deta,U_theor,ERRO_T,Re,psi,dRMS,H_current,L
     REAL (KIND) g,x_ksi, DU_Dksi, DU_Deta, TAU_bottom, TAU_top,Q_THEOR_CORRECTED,TAU_THEOR
+    REAL (KIND) dP_dksi, dP_limit
+    !!!
+    REAL (KIND) xi, f_hz, c_gas, k_wave, omega, dP_amp
+    !!!
     REAL (KIND) , DIMENSION(NI,NJ):: X,Y,dy,Y_n
 	REAL (KIND) , DIMENSION(NI,NJ):: U,V,P,T
     REAL (KIND) , DIMENSION(NI):: Alpha,Alpha_corr,TAU
@@ -24,6 +28,14 @@
     call  mu_t(TI(1), NUI(1))
     NUI(:)=NUI(1)
     NU=NUI(1)
+    !!!
+    f_hz = 100.0   
+    c_gas = 1000.0
+    k_wave = 2.0 * 3.14159 * f_hz / c_gas
+    omega = 2.0 * 3.14159 * f_hz
+    dP_amp = 3000.0 
+
+    !!!
 
 !========================================================
     I = 1
@@ -57,6 +69,16 @@
 
 	H_current=H
     do I=2,NI
+
+        xi = (I - 1.0) / (NI - 1.0)
+
+        dP_dksi = -k_wave*dP_amp*COS(k_wave*L*xi)*L
+
+        ! dP_dksi=-COS(0.5*3.14159*(I-1.0)/(NI-1.0))*10e-10
+
+        ! dP_limit=-0.5*g
+
+        ! dP_dksi= MAX(MIN(dP_dksi,dP_limit),-dP_limit)
 
         UI(:) = U(I-1,:);  VI(:) = V(I-1,:);   YI(:) = Y(I-1,:); TI(:)=T(I,:) ! temporary variables in the cross section
 
@@ -111,7 +133,8 @@
             C(J) = C(J) + 0.5 * V_big(J)
 
             D(J) = - ( U_big(J) * DU_Dksi + V_big(J) * DU_Deta - x_ksi * y_eta(J) * g        &
-                   - (TAU_top * (UI(J+1) - UI(J)) - TAU_bottom * (UI(J) - UI(J-1)) ) )
+                   - (TAU_top * (UI(J+1) - UI(J)) - TAU_bottom * (UI(J) - UI(J-1)) )        &
+                    - x_ksi * y_eta(J) * (980.0 * COS(3.14159 * (I-1.0)/(NI-1.0)) / 1000.0) ) 
 
 
 

@@ -55,5 +55,8 @@ fi
 
 if [ "$run_program" -eq 1 ]; then
     echo "run_program активен, значение: $run_program"
+    cd ../output/major
+    # python3 gr_H-X.py
+    python3 Alpha-X.py
     cd ~/code/FilmCondensation/scripts
 fi

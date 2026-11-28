@@ -18,12 +18,12 @@ U_theor = data[:, 2]
 data = np.loadtxt('U-2-32.txt')
 U22 = data[:, 1]
 
-txt.plot(y, U1, '^',  color='C0', markersize=1,  label='1_order_bc_8_points')
-txt.plot(y, U2, 'o',  color='C1', markersize=1,  label='2_order_bc_8_points')
-txt.plot(y2, U12, '^',  color='C2', markersize=1,  label='1_order_bc_32_points')
-txt.plot(y2, U22, 'o',  color='C3', markersize=1,  label='2_order_bc_32_points')
+txt.plot(y, U1, '^',  color='C0', markersize=3,  label='1_order_bc_8_points')
+txt.plot(y, U2, 'o',  color='C1', markersize=3,  label='2_order_bc_8_points')
+txt.plot(y2, U12, '^',  color='C2', markersize=3,  label='1_order_bc_32_points')
+txt.plot(y2, U22, 'o',  color='C3', markersize=3,  label='2_order_bc_32_points')
 txt.plot(y2, U_theor, '-', color='C4',  markersize=1,  label='analitical')
-txt.legend(loc='best', markerscale=3)
+txt.legend(loc='best', markerscale=1)
 txt.xlabel('Y,m')
 txt.ylabel('U,m/s')
 txt.minorticks_on() 

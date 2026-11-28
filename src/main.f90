@@ -37,5 +37,7 @@
     write(*, '(A)')       "|   |  , FilmCondensation v1.0"
     write(*, '(A)')       "''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''"
 
+    call  major()
+
     endif 
     END PROGRAM
